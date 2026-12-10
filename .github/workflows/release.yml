@@ -1,4 +1,4 @@
-name: 1. Manual Stable Release
+name: Manual Stable Release
 
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ jobs:
     - name: Download Build Dependencies (Google Drive)
       run: |
         # Ensure the lib directory exists inside the top-level folder
-        mkdir -p "3_Complete_Project_Source/Source/HoboModFramework/lib/"
+        mkdir -p "src/HoboModFramework/lib/"
         
         # 1. Use a variable for the ID
         FILE_ID="${{ secrets.LIB_FILE_ID }}"
@@ -55,12 +55,12 @@ jobs:
         fi
         
         # 5. Unzip directly into the framework's lib folder
-        unzip -o lib.zip -d "3_Complete_Project_Source/Source/HoboModFramework/lib/"
+        unzip -o lib.zip -d "src/HoboModFramework/lib/"
         rm lib.zip
 
     - name: Update Plugin Version
       run: |
-        VERSION_FILE="3_Complete_Project_Source/Source/HoboModFramework/Plugin.cs"
+        VERSION_FILE="src/HoboModFramework/Plugin.cs"
         RAW_VERSION="${{ github.event.inputs.version }}"
         CLEAN_VERSION=$(echo "$RAW_VERSION" | sed 's/^v//')
         echo "Modifying $VERSION_FILE to set PLUGIN_VERSION to $CLEAN_VERSION"
@@ -68,21 +68,22 @@ jobs:
         grep "public const string PLUGIN_VERSION" "$VERSION_FILE"
 
     - name: Build Project
-      run: dotnet build "3_Complete_Project_Source/Source/HoboModFramework/HoboModPlugin.csproj" --configuration Release
+      run: dotnet build "src/HoboModFramework/HoboModPlugin.csproj" --configuration Release
 
     - name: Package Files for Release
       run: |
         mkdir release_package
         
         # Copy the main plugin DLL and its dependencies
-        cp 3_Complete_Project_Source/Source/HoboModFramework/bin/Release/*/HoboModPlugin.dll release_package/
-        cp 3_Complete_Project_Source/Source/HoboModFramework/bin/Release/*/Newtonsoft.Json.dll release_package/
+        cp src/HoboModFramework/bin/Release/*/HoboModPlugin.dll release_package/
+        cp src/HoboModFramework/bin/Release/*/Newtonsoft.Json.dll release_package/
         
         # Copy documentation
-        cp Installation_Guide.md release_package/
+        cp docs/Installation_Guide.md release_package/
         
-        # Copy the modding resources folder recursively
-        cp -r 3_Complete_Project_Source/Source/HoboModFramework/modding_resources release_package/
+        # Copy modding resources (same layout players had before)
+        mkdir -p release_package/modding_resources
+        cp docs/Modding_Guide.md docs/ItemDump.txt release_package/modding_resources/
         
         # Zip everything up
         cd release_package

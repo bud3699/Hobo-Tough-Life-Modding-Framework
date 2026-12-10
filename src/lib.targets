@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <HoboLibDir>$(MSBuildThisFileDirectory)HoboModFramework/lib/</HoboLibDir>
+    <HoboToolsDir>$(MSBuildThisFileDirectory)../tools/</HoboToolsDir>
+  </PropertyGroup>
+
+  <Target Name="HoboSetupLib" BeforeTargets="BeforeResolveReferences"
+          Condition="'$(HoboSkipLibSetup)' != 'true' And !Exists('$(HoboLibDir)Assembly-CSharp.dll')">
+    <Message Importance="high" Text="lib/ is empty - running setup script to copy DLLs from your game install..." />
+    <Exec Condition="'$(OS)' == 'Windows_NT'"
+          Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(HoboToolsDir)setup-lib.ps1&quot;" />
+    <Exec Condition="'$(OS)' != 'Windows_NT'"
+          Command="bash &quot;$(HoboToolsDir)setup-lib.sh&quot;" />
+  </Target>
+</Project>

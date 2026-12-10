@@ -1,6 +1,6 @@
 This folder contains mods I created so you can have a reference of what works. I'm also planning to make Document explaining exactly how to use this but its gonna take some time. 
 
-This folder currently contains 3 mods:
+This folder contains example mods. ShowcaseMod holds three of them (Consumables, Gear, SkinnedMeshReplacement) and TestConsumableMod is a minimal item-modification example:
 
 "Consumables": This is a mod that spawns a custom item called Junkies Juice. It can be spawned with F5 when the HoboMod.DevTools.dll is installed or also naturally spawns in packs of 5 in the ashtray at the train station with a 	       very high probability of spawning. It gives you 50 health and applies the healing and the confidence buff. 
 

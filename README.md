@@ -9,7 +9,36 @@ The framework is built on BepInEx and uses a JSON-based system to make adding co
 ## Getting Started
 
 ### For Players
-I created an installation guide: [Installation Guide](./Installation_Guide.md)
+I created an installation guide: [Installation Guide](./docs/Installation_Guide.md)
 
 ### For Modders
 I didn't get to write a modding guide yet but if you really want to get started you can come and ask me on my Discord server where I'll be more than happy to help: https://discord.gg/r4jPS4MeYG
+
+## Repository Layout
+
+```
+docs/        Installation guide, modding guide, developer guide, item ID dump
+src/         HoboModFramework (the BepInEx plugin) and HoboMod.DevTools
+examples/    Example mods (ShowcaseMod, TestConsumableMod)
+```
+
+Ready-to-use builds are published on the Releases page.
+
+### Building from source
+
+Install BepInEx 6 IL2CPP into your game folder and run the game once, then:
+
+```
+dotnet build HoboModFramework.sln
+```
+
+The first build automatically copies the DLLs it needs from your game install into `src/HoboModFramework/lib/` (Windows, Linux/Proton and macOS Steam installs are auto-detected). If your game isn't found, set the `HOBO_GAME_DIR` environment variable to the game folder, or run the script yourself:
+
+```
+# Windows (PowerShell)
+./tools/setup-lib.ps1 -GameDir "D:\Games\Hobo Tough Life"
+
+# Linux / macOS
+tools/setup-lib.sh --game-dir "/path/to/Hobo Tough Life"
+```
+

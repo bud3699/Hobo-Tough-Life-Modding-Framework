@@ -131,4 +131,6 @@
   </Target>
 
 
+  <Import Project="../lib.targets" />
+
 </Project>

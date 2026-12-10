@@ -9,15 +9,16 @@ publish_standalone/
 *.userosscache
 *.sln.docstates
 
+# Copyrighted game
+src/HoboModFramework/lib/*.dll
+
 # BepInEx / Unity
 BepInEx/
 UnityPlayer.dll
 UnityCrashHandler64.exe
 *.log
-!HANDOFF.md
-!Installation_Guide.txt
-!build_output.txt
 
-# OS File
+# OS files
 Thumbs.db
 Desktop.ini
+.DS_Store

@@ -133,7 +133,7 @@ BepInEx/plugins/HoboMods/YourModName/
 
 ### Finding Item IDs
 
-Check `modding_resources/ItemDump.txt` for all game item IDs, or use F11 with debug_mod to generate a fresh dump.
+Check `ItemDump.txt` (in `docs/`, or `modding_resources/` in the release zip) for all game item IDs, or use F11 with debug_mod to generate a fresh dump.
 
 ---
 
