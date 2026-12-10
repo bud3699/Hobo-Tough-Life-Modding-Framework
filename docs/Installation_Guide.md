@@ -45,12 +45,12 @@ BepInEx is the mod loader/code injector that makes modding this game possible.
 Step 2: Set up my HoboModFramework
 
 
-1. In the Core_Plugin folder should be a file called HoboModFramework.dll (That is the little guy that does the magic)
- 
-   Also dont worry about the other files in the folder they are just for the development process of the mods   
+1. Download the latest release zip from the Releases page of this repository. Inside you'll find HoboModPlugin.dll (That is the little guy that does the magic)
+
+   The modding_resources folder in the zip is only needed if you want to make mods, you can ignore it otherwise
 
 
-2. Copy it to:
+2. Copy HoboModPlugin.dll to:
 
    [Game Folder]\BepInEx\plugins
 

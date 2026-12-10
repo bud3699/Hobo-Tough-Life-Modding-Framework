@@ -62,4 +62,6 @@
   <ItemGroup>
     <ProjectReference Include="..\HoboModFramework\HoboModPlugin.csproj" />
   </ItemGroup>
+  <Import Project="../lib.targets" />
+
 </Project>
